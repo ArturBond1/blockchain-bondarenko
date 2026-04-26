@@ -1,0 +1,8 @@
+і{
+  "permissions": {
+    "allow": [
+      "Read(//d/Study/BlockchainGit/.git/**)",
+      "Read(//d/Study/BlockchainGit/**)"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamCoach — AI-репетитор</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <!-- ══════════════ LANDING ══════════════ -->
+    <div id="landing" class="screen active">
+      <div class="landing-card">
+        <div class="brand">
+          <div class="brand-icon">🎓</div>
+          <h1>ExamCoach</h1>
+        </div>
+        <span class="badge">✨ Освіта + AI</span>
+
+        <div class="info-block problem">
+          <h3>😓 Проблема</h3>
+          <p>Студенти зубрять матеріал годинами, але не знають де прогалини у знаннях і що саме потрібно повторити.</p>
+        </div>
+
+        <div class="info-block solution">
+          <h3>🚀 Рішення</h3>
+          <p>Введи тему або встав текст конспекту — ExamCoach згенерує тест і детально пояснить кожну помилку.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="topicInput">📚 Тема або текст конспекту</label>
+          <textarea
+            id="topicInput"
+            class="input-field"
+            rows="5"
+            placeholder="Наприклад: «Фотосинтез у рослин» або вставте цілий абзац з підручника…"
+          ></textarea>
+          <p class="field-hint">Ctrl + Enter — швидка генерація</p>
+        </div>
+
+        <button class="btn-primary" id="generateBtn">Згенерувати тест ✨</button>
+
+        <div class="error-box" id="errorBox"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════ QUIZ ══════════════ -->
+    <div id="quiz" class="screen">
+      <div class="quiz-wrap">
+        <header class="quiz-header">
+          <div class="quiz-meta">
+            <span class="q-counter" id="qCounter">Питання 1 з 5</span>
+            <div class="stats-row">
+              <div class="chip chip--ok">✓ <span id="cntOk">0</span></div>
+              <div class="chip chip--err">✗ <span id="cntErr">0</span></div>
+              <div class="chip chip--rem">◷ <span id="cntRem">5</span></div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </header>
+
+        <div class="q-card">
+          <div class="q-num-badge" id="qBadge">1</div>
+          <p class="q-text" id="qText"></p>
+        </div>
+
+        <div class="options" id="optionsGrid"></div>
+
+        <div class="explanation" id="explanationBlock">
+          <p class="expl-label">💡 Пояснення від AI</p>
+          <p class="expl-body" id="explanationText"></p>
+        </div>
+
+        <button class="btn-next" id="btnNext">Наступне питання →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════ RESULTS ══════════════ -->
+    <div id="results" class="screen">
+      <div class="results-card">
+        <div class="score-ring" id="scoreRing">
+          <span class="score-val" id="scoreVal">0/5</span>
+          <span class="score-sub">результат</span>
+        </div>
+
+        <h2 class="res-title" id="resTitle">Тест завершено!</h2>
+        <p class="res-percent" id="resPercent">0% правильних</p>
+
+        <div class="ai-panel">
+          <p class="ai-label">🤖 Оцінка від AI</p>
+          <p class="ai-text" id="aiFeedback"></p>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn-ghost" id="btnRetry">🔄 Ще раз</button>
+          <button class="btn-solid" id="btnNewTopic">📚 Нова тема</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts — order matters -->
+    <script src="scripts/env.js"></script>
+    <script src="scripts/config.js"></script>
+    <script src="scripts/state.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/quiz.js"></script>
+    <script src="scripts/results.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
+</html>
